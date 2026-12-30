@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy Dealer Portal prototypes</title>
+<meta name="claude:search" content="A review board for redesign prototypes of the Legacy Housing dealer portal. A tab for each prototype shows the working page at desktop, tablet or phone width, and an overview compares it with the current portal. Prototype 1 starts from a home, found by model number, and collects its files in a sales kit. Prototype 2 is a picture wall of the portal's folders. Prototype 3 keeps the current page's 18 boxes in order, with a new look. A Handoff tab downloads the whole project as a zip. White frame with Legacy Blue and Yellow accents, like a design studio's client review board.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="shared/brand.css">
+</head>
+<body>
+<style>
+html,body{height:100%}
+body{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.bar{display:flex;align-items:center;gap:8px 20px;padding:0 clamp(12px,2vw,24px);border-bottom:1px solid var(--line);background:#fff;min-height:60px}
+.lk{display:flex;align-items:center;gap:14px;font:600 16px/1.15 var(--slab);color:var(--ink);white-space:nowrap}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;align-self:stretch}
+.tabs button{border:0;background:none;padding:0 14px;font-weight:500;white-space:nowrap;border-block:3px solid transparent;color:var(--mid)}
+.tabs button:hover{color:var(--ink)}.tabs button[aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--yellow)}
+.tabs button:focus-visible{outline-offset:-4px}
+.tools{margin-left:auto;display:flex;align-items:center;gap:14px}
+.w{display:flex;border:1px solid var(--edge);border-radius:4px;overflow:hidden}
+.w button{border:0;background:#fff;min-height:44px;padding:0 13px;font-size:15px;font-weight:500}.w button[aria-pressed=true]{background:var(--navy);color:#fff}
+.w button:focus-visible{outline-offset:-3px}
+.tools a{font-weight:600;white-space:nowrap;padding:12px 0;font-size:15px}
+.view{background:var(--off);display:flex;justify-content:center;overflow:auto;min-height:0}
+.view iframe{border:0;width:100%;height:100%;background:#fff;display:block}
+.view[data-w=tablet] iframe{width:820px}.view[data-w=phone] iframe{width:390px}
+.view[data-w=tablet] iframe,.view[data-w=phone] iframe{flex:none;border-inline:1px solid var(--edge)}
+@media(max-width:1000px){.w{display:none}}
+@media(max-width:700px){.tools{display:none}}@media(max-width:560px){.lk{display:none}.bar{gap:8px}}
+.ov{overflow:auto;padding:clamp(32px,4.5vw,64px) 0}
+.ov h1{font-size:clamp(32px,3.8vw,48px);color:var(--blue)}
+.ov .in{font-size:18px;max-width:62ch;margin-top:12px}
+.card{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 44px;align-items:center;margin-top:34px}
+.card button.sh{padding:0;border:1px solid var(--line);background:none}.card img{width:100%;height:auto}
+.card h2{font-size:28px}.card p{margin:10px 0 18px;max-width:52ch}
+.ov h2.t{font-size:28px;margin:56px 0 14px}
+.cmp{width:100%;border-collapse:collapse;text-align:left}
+.cmp th,.cmp td{padding:14px 24px 14px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+.cmp thead th{border-bottom:2px solid var(--ink);font:700 18px/1.3 var(--slab)}
+.cmp tbody th{font-weight:600;width:14%}.cmp td{width:21.5%}.sc{overflow-x:auto}
+@media(max-width:760px){.card{grid-template-columns:1fr}.cmp thead{display:none}.cmp tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.cmp th,.cmp td{display:block;width:auto!important;border:0;padding:3px 0}.cmp td::before{content:attr(data-l) ": ";font-weight:600}}
+.ho h2{font-size:26px;margin:0 0 14px}
+.ho .top2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 56px;align-items:end;padding-bottom:36px;border-bottom:2px solid var(--ink)}
+.ho .get{display:grid;gap:10px;justify-items:start}.ho .get p{font-size:15px;color:var(--mid);min-height:1.5em}
+.ho .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px;padding:36px 0}
+.ho ol{counter-reset:n;display:grid;gap:14px}.ho ol li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:12px;font-size:17px}
+.ho ol li::before{content:counter(n);width:32px;height:32px;border-radius:50%;background:var(--yellow);color:var(--char);display:grid;place-items:center;font:700 16px/1 var(--slab)}
+.ho .nt{font-size:15px;color:var(--mid);margin-top:16px;max-width:60ch}
+.sws{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0 0 20px}
+.sws div{padding:52px 12px 12px;font-size:14px;line-height:1.35}.sws b{display:block;font-size:15px}
+.fls{width:100%;border-collapse:collapse;text-align:left}.fls td{padding:11px 16px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}.fls td:first-child{font-weight:600;white-space:nowrap;width:210px}
+@media(max-width:820px){.ho .top2,.ho .cols{grid-template-columns:1fr}.sws{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.fls td{display:block;width:auto!important;border:0;padding:2px 0}.fls tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}}
+</style>
+<header class="bar">
+  <div class="lk">Dealer Portal prototypes</div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Prototypes"></div>
+  <div class="tools" id="tools"><div class="w" role="group" aria-label="Preview width"><button type="button" data-w="desktop" aria-pressed="true">Desktop</button><button type="button" data-w="tablet" aria-pressed="false">Tablet</button><button type="button" data-w="phone" aria-pressed="false">Phone</button></div><a id="full" href="prototypes/prototype-1.html" target="_blank" rel="noopener">Open full page</a></div>
+</header>
+<section class="ov" id="ov" role="tabpanel" aria-label="Overview" hidden><div class="wrap">
+  <h1>Dealer Portal prototypes</h1>
+  <p class="in">Redesign concepts for legacydealers.com. Every prototype uses the same homes, photos, floor plans and folders, so you are comparing the design and not the content.</p>
+  <div id="cards"></div>
+  <h2 class="t">How they compare</h2>
+  <div class="sc" tabindex="0" role="region" aria-label="Comparison table"><table class="cmp"><thead><tr><th scope="col">Task</th><th scope="col">Current portal</th><th scope="col">Prototype 1</th><th scope="col">Prototype 2</th><th scope="col">Prototype 3</th></tr></thead><tbody>
+   <tr><th scope="row">Best for</th><td data-l="Current portal">Knowing where a folder is</td><td data-l="Prototype 1">Selling one home at a time</td><td data-l="Prototype 2">Browsing by picture</td><td data-l="Prototype 3">Dealers who know today’s page by heart</td></tr>
+   <tr><th scope="row">What changes</th><td data-l="Current portal">Nothing</td><td data-l="Prototype 1">The most. Homes come first, folders second.</td><td data-l="Prototype 2">The layout. Same names, grouped by task.</td><td data-l="Prototype 3">The look only. Every box stays in its place.</td></tr>
+   <tr><th scope="row">Find a file</th><td data-l="Current portal">No search. 18 boxes of the same size.</td><td data-l="Prototype 1">Search by model, size or plain words.</td><td data-l="Prototype 2">Pick a picture, or use the same search.</td><td data-l="Prototype 3">The same 18 boxes, each with a small picture.</td></tr>
+   <tr><th scope="row">Open a folder</th><td data-l="Current portal">A new tab for every box.</td><td data-l="Prototype 1">One page per home, plus links to folders.</td><td data-l="Prototype 2">Opens over the wall, no new tab.</td><td data-l="Prototype 3">A new tab, exactly like today.</td></tr>
+   <tr><th scope="row">Get several files</th><td data-l="Current portal">One folder at a time.</td><td data-l="Prototype 1">A sales kit downloads files from many homes in one zip.</td><td data-l="Prototype 2">Tick files inside a folder and download one zip.</td><td data-l="Prototype 3">One folder at a time, like today.</td></tr>
+   <tr><th scope="row">Post on Facebook</th><td data-l="Current portal">Facebook Imagery folder.</td><td data-l="Prototype 1">A ready caption for each home.</td><td data-l="Prototype 2">Every home photo cropped square.</td><td data-l="Prototype 3">Facebook Imagery folder.</td></tr>
+  </tbody></table></div>
+</div></section>
+<section class="ov ho" id="ho" role="tabpanel" aria-label="Handoff" hidden><div class="wrap">
+  <div class="top2"><div><h1>Take the whole project with you</h1><p class="in">All three prototypes, the shared CSS and code, photos, floor plans, fonts and instructions in one zip. Nothing to install and nothing to build.</p></div>
+    <div class="get"><button class="btn y" type="button" id="zipAll">Download the whole project</button><p id="zipS" role="status"></p></div></div>
+  <div class="cols">
+    <div><h2>Move it to GitHub</h2><ol><li>Unzip the project.</li><li>On github.com, create a new private repository called legacy-dealer-portal.</li><li>Choose “uploading an existing file”. Drag in everything except the plans folder, then commit.</li><li>Choose “Add file”, then “Upload files”. Drag in the plans folder, then commit.</li></ol><p class="nt">Two uploads, because GitHub’s website takes 100 files at a time. The README also covers putting it online with GitHub Pages.</p></div>
+    <div><h2>Move it to a new Claude chat</h2><ol><li>Attach the zip to the new chat.</li><li>Say: “Read CLAUDE.md, then make this into an artifact.”</li><li>Keep going from there. CLAUDE.md explains the design choices so far, so you don’t have to.</li></ol></div>
+  </div>
+  <h2>Brand colors in the code</h2>
+  <div class="sws"><div style="background:#1B80C4;color:#fff"><b style="font-size:24px;line-height:1.15">Blue<br>#1B80C4</b></div><div style="background:#14598F;color:#fff"><b>Navy</b>#14598F</div><div style="background:#FEBF10"><b>Yellow</b>#FEBF10</div><div style="background:#0B1825;color:#fff"><b>Ink</b>#0B1825</div><div style="background:#222;color:#fff"><b>Charcoal</b>#222222</div><div style="background:#F9F9F9;box-shadow:inset 0 0 0 1px #D9E2EA"><b>Off-White</b>#F9F9F9</div></div>
+  <button class="btn o" type="button" id="cssC">Copy the brand CSS</button>
+  <h2 style="margin-top:44px">Where things are</h2>
+  <table class="fls"><tbody><tr><td>prototypes/</td><td>One HTML file for each prototype</td></tr><tr><td>shared/brand.css</td><td>The colors, fonts and buttons that every prototype uses</td></tr><tr><td>shared/data.js</td><td>86 homes, 17 folder links and 13 exterior colors</td></tr><tr><td>shared/search.js, save.js</td><td>Search, image conversion and zip downloads</td></tr><tr><td>img/, blueprint/</td><td>Home photos, logos and blueprint drawings</td></tr><tr><td>plans/, plans-full/</td><td>82 floor plans, and 26 full sheets with options</td></tr><tr><td>docs/</td><td>Design system, launch checklist and the current homepage for reference</td></tr><tr><td>README.md, CLAUDE.md</td><td>Instructions for people, and notes for Claude</td></tr></tbody></table>
+</div></section>
+<section class="view" id="view" role="tabpanel" aria-label="Prototype" data-w="desktop"></section>
+<script src="shared/save.js"></script>
+<script>
+{
+// To add a prototype: put its file in prototypes/ and add one line here. The tab and overview card appear on their own.
+const PROTOS=[
+  {id:'prototype-1',name:'Find it by home',file:'prototypes/prototype-1.html',shot:'img/shot-1.webp',desc:'The home is the way in, not the file type. A real Legacy floor plan becomes the blueprint on the first screen, and search answers with the home, its photos and its files together.'},
+  {id:'prototype-2',name:'The folder wall',file:'prototypes/prototype-2.html',shot:'img/shot-2.webp',desc:'The boxes dealers already know, with the same names, but each one now shows what is inside. They are grouped by task and open in place, so nobody loses their spot in a stack of new tabs.'},
+  {id:'prototype-3',name:'The page they know, refreshed',file:'prototypes/prototype-3.html',shot:'img/shot-3.webp',desc:'Same title, same 18 boxes, same order, same three columns. What changes is the look: the 2026 brand, a Legacy home at the top, and a small picture in every box so dealers can spot it faster.'}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#tabs').innerHTML=[...PROTOS.map((p,i)=>[p.id,`Prototype ${i+1}`]),['overview','Overview'],['handoff','Handoff']].map(([id,t])=>`<button type="button" role="tab" data-id="${id}">${t}</button>`).join('');
+$('#cards').innerHTML=PROTOS.map((p,i)=>`<article class="card"><button class="sh" type="button" data-go="${p.id}" aria-label="Open prototype ${i+1}"><img src="${p.shot}" alt="First screen of prototype ${i+1}" width="1440" height="860"></button><div><h2>${i+1}. ${p.name}</h2><p>${p.desc}</p><button class="btn n" type="button" data-go="${p.id}">Open prototype ${i+1}</button></div></article>`).join('');
+const show=()=>{const id=location.hash.slice(1)||PROTOS.at(-1).id,p=PROTOS.find(x=>x.id===id);
+  $$('#tabs button').forEach(b=>{const on=b.dataset.id===(p?p.id:id==='handoff'?id:'overview');b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;});
+  $('#ov').hidden=!!p||id==='handoff';$('#ho').hidden=id!=='handoff';$('#view').hidden=!p;$('#view').style.display=p?'':'none';$('#tools').style.visibility=p?'':'hidden';
+  if(p&&$('#view').dataset.id!==p.id){$('#view').dataset.id=p.id;$('#full').href=p.file;const f=document.createElement('iframe');f.name='lh-hub';f.src=p.file;f.title=`Prototype ${PROTOS.indexOf(p)+1}: ${p.name}`;f.allow='clipboard-write; fullscreen';$('#view').replaceChildren(f);}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id],[data-go]');if(b&&b.tagName==='BUTTON')location.hash=b.dataset.id||b.dataset.go;});
+$('#tabs').addEventListener('keydown',e=>{const l=$$('#tabs button'),i=l.indexOf(document.activeElement);if(i<0||!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();const n=l[(i+(e.key==='ArrowRight'?1:-1)+l.length)%l.length];n.focus();location.hash=n.dataset.id;});
+$$('.w button').forEach(b=>b.onclick=()=>{$('#view').dataset.w=b.dataset.w;$$('.w button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+addEventListener('hashchange',show);show();
+// Handoff tab: zip every path in files.json, exactly as it is on the site.
+$('#zipAll').onclick=async e=>{const b=e.currentTarget,s=$('#zipS');if(b.getAttribute('aria-disabled')==='true')return;b.setAttribute('aria-disabled','true');
+  try{const list=await(await fetch('files.json')).json(),out=new Array(list.length);let next=0,done=0;
+    const work=async()=>{while(next<list.length){const i=next++,r=await fetch(list[i]);if(!r.ok)throw new Error(list[i]+' '+r.status);out[i]={name:'legacy-dealer-portal/'+list[i],blob:await r.blob()};s.textContent=`Collecting ${++done} of ${list.length} files`;}};
+    await Promise.all([1,2,3,4,5,6].map(work));const z=await Files.zip(out),x=await Files.save('legacy-dealer-portal.zip',z);
+    s.textContent=x==='saved'?`Download started: ${list.length} files, ${(z.size/1048576).toFixed(1)} MB`:x==='declined'?'Download cancelled.':'Downloads are blocked here. Open this page in claude.ai and try again.';}
+  catch(x){console.error(x);s.textContent=Files.local?'You already have the whole folder on this computer.':'Some files did not load. Check your connection and try again.';}
+  b.removeAttribute('aria-disabled');};
+$('#cssC').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(await(await fetch('shared/brand.css')).text());b.textContent='Copied';}catch{b.textContent='Copying is blocked here. The file is shared/brand.css';}setTimeout(()=>b.textContent='Copy the brand CSS',3000);};
+// Files made inside a prototype are saved from here, because only this page is allowed to offer downloads.
+const own=globalThis.claude?.use?globalThis.claude.use('downloads').catch(()=>null):null;
+addEventListener('message',async e=>{const d=e.data,f=$('#view iframe');if(!d?.lhSave||!f||e.source!==f.contentWindow)return;
+  let result='saved';
+  if(own){const dl=await own;if(!dl)result='unavailable';else try{await dl.save({filename:d.filename,data:d.blob});}catch(x){result=x.code==='declined'?'declined':'unavailable';}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(d.blob);a.download=d.filename;a.click();}
+  e.source.postMessage({lhSaved:d.lhSave,result},'*');});
+}
+</script>
+</body>
+</html>
