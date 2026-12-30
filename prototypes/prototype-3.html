@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy Dealer Portal, prototype 3</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../shared/brand.css">
+<!-- IDEA: the page dealers already know by heart, refreshed. Same title, same 18 boxes, same order, same three columns, same centered names, same fill on hover.
+     PICTURE: one small Legacy-colored picture per box, and a Legacy home where the city photo used to be. -->
+</head>
+<body>
+<style>
+.skip{position:absolute;left:-999px;top:8px;z-index:9;background:var(--yellow);color:var(--char);padding:12px 18px;font-weight:600}.skip:focus{left:12px}
+.hero{position:relative;color:#fff;background:#1F3350 url(../img/hero-dusk.webp) 50% 100%/cover no-repeat;min-height:clamp(350px,27vw,430px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:92px}
+.nav img{width:132px;height:auto}
+.nav nav{display:flex;gap:clamp(16px,2.6vw,36px)}
+.nav nav a{color:#fff;text-decoration:none;font-weight:500;padding:12px 0;border-block:3px solid transparent;white-space:nowrap}
+.nav nav a:hover,.nav nav a[aria-current]{border-bottom-color:var(--yellow)}
+.hero .t{text-align:center;padding:2px 0 clamp(140px,13vw,200px)}
+.hero h1{color:#fff;font-size:clamp(34px,4.2vw,56px);line-height:1.08}
+.hero p{font-size:clamp(17px,1.5vw,20px);line-height:1.45;max-width:100ch;margin:10px auto 0;text-wrap:balance}
+@media(max-width:480px){.nav img{width:120px}.nav nav{gap:14px}.nav nav a{font-size:15px}}
+</style>
+<a class="skip" href="#boxes">Skip to downloads</a>
+<header class="hero on-dark"><div class="wrap">
+  <div class="nav"><a href="prototype-3.html" aria-label="Legacy Dealer Portal, home"><img src="../img/logo-white.png" alt="Legacy Housing" width="560" height="254"></a>
+    <nav aria-label="Main"><a href="prototype-3.html" aria-current="page">Home</a><a href="https://legacydealers.com/faq.html" target="_blank" rel="noopener">FAQs</a><a href="https://legacydealers.com/contact.html" target="_blank" rel="noopener">Contact Us</a></nav></div>
+  <div class="t"><h1>Legacy Dealer Portal</h1><p>Download all of the newest Legacy marketing materials, home photos, floorplans, and much more!</p></div>
+</div></header>
+
+<style>
+.boxes{max-width:1200px;margin:0 auto;padding:clamp(28px,3.4vw,52px) clamp(16px,3vw,30px) clamp(40px,4.4vw,68px)}
+.boxes ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px) clamp(12px,2.2vw,30px)}
+.box{display:grid;grid-template-columns:clamp(76px,8.2vw,104px) minmax(0,1fr);min-height:clamp(84px,7.2vw,96px);border:2px solid var(--blue);border-radius:6px;overflow:hidden;background:#fff;color:var(--navy);text-decoration:none;transition:background-color .15s,color .15s,border-color .15s}
+.box .pic{display:grid;place-items:center;background:var(--tint);transition:background-color .15s}
+.box svg{width:clamp(54px,5vw,66px);height:auto;display:block}
+.box b{display:grid;place-items:center;text-align:center;padding:10px 14px;font:600 clamp(16px,1.45vw,20px)/1.22 var(--slab);text-wrap:balance}
+.box:hover,.box:focus-visible{background:var(--navy);border-color:var(--navy);color:#fff}
+.box:hover .pic,.box:focus-visible .pic{background:var(--yellow)}
+.box:focus-visible{outline-offset:3px;border-radius:6px}
+@media(max-width:860px){.box b{padding:8px}.box{grid-template-columns:68px minmax(0,1fr)}.box svg{width:48px}}
+@media(max-width:640px){.boxes ul{grid-template-columns:1fr}.box{grid-template-columns:92px minmax(0,1fr);min-height:80px}.box svg{width:56px}.box b{font-size:19px}}
+</style>
+<main class="boxes" id="boxes"><h2 class="vh">Downloads</h2><ul id="list"></ul></main>
+
+<style>
+.help{position:relative;text-align:center;color:#fff;background:linear-gradient(rgba(11,24,37,.76),rgba(11,24,37,.76)),url(../img/select-s-1236-11fla.webp) 50% 58%/cover;padding:clamp(52px,6vw,84px) 16px}
+.help h2{color:#fff;font-size:clamp(28px,3vw,40px)}
+.help p{font-size:clamp(17px,1.5vw,20px);margin:12px auto 24px;max-width:70ch;text-wrap:balance}
+.foot{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size:15px;color:var(--mid)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+</style>
+<section class="help on-dark"><h2>Can’t find what you’re looking for?</h2><p>Give our marketing team a shout and maybe they can help!</p><a class="btn y" href="https://legacydealers.com/contact.html" target="_blank" rel="noopener">Contact Support</a></section>
+<footer class="foot"><div class="wrap"><span>Copyright 2026 - Legacy Housing Corporation.</span><span>Prototype for review</span></div></footer>
+
+<script src="../shared/data.js"></script>
+<script>
+{
+// The 18 boxes in the same order as the current portal, Catalogs in both of its old spots.
+const ORDER=['Catalogs','Home Flyers','Floorplans','Home Photos','Factory Photos','Pricing Order Guides','Utility Drops','Videos','Facebook Imagery','Legacy Fall Show','Logos','Virtual Tours','Catalogs','Service','Forms','Appliance Manuals','Park Sales Tools','Decor Board'];
+const URL=Object.fromEntries(FOLDERS.flatMap(g=>g.items).map(f=>[f.name,f.url]));
+// One picture set: 64 x 64, Legacy Navy outline, fills from the brand palette only (Decor Board uses the real siding colors).
+const B='#1B80C4',L='#BFDDF1',Y='#FEBF10',W='#fff',N='#14598F';
+const house=(x,y,s,f)=>`<path fill="${f}" d="M${x} ${y+8*s}l${10*s} ${-8*s} ${10*s} ${8*s}v${10*s}h${-20*s}z"/>`;
+const PIC={
+'Catalogs':`<path fill="${B}" d="M52 45H19a6 6 0 0 0-6 5.5V14a6 6 0 0 1 6-6h33z"/><path fill="${W}" d="M52 45H18.5a5.5 5.5 0 0 0 0 11H52"/>${house(24.5,16,.95,Y)}<path d="M21 50.5h31"/>`,
+'Home Flyers':`<path fill="${L}" d="m12 15 7-1.500V52l-3 .5z"/><rect fill="${W}" x="18" y="8" width="34" height="48" rx="2"/><path fill="${B}" d="M24 14h22v15H24z"/><path fill="${Y}" d="M24 46h22v5H24z"/><path d="M24 35.500h22M24 41h13"/>`,
+'Floorplans':`<path fill="${W}" d="M7 14h50v36H7z"/><path fill="${Y}" d="M46 14h11v36H46z"/><path d="M27 14v10M27 38v12M7 33h10M27 33h9"/><path d="M27 24a9 9 0 0 1 9 9" stroke-width="1.8"/><path stroke="${B}" d="M12 20h8M12 44h8M33 20h7M34 44h6"/>`,
+'Home Photos':`<rect fill="${W}" x="7" y="11" width="50" height="42" rx="3"/><path fill="${L}" stroke="none" d="M12.5 16.500h39v31h-39z"/><circle fill="${Y}" stroke="none" cx="44" cy="23.5" r="4"/><path fill="${B}" d="M17 47.500V33.500l11.5-9 11.5 9v14z"/><path fill="${W}" d="M25.5 47.500V38h6v9.5"/><path d="M12.5 47.500h39"/>`,
+'Factory Photos':`<path fill="${L}" d="M45 52V9h8v43"/><path fill="${B}" d="M8 52V29l12.5-9v9L33 20v9l12-9v32z"/><path fill="${Y}" d="M14 36h6v6h-6zM25 36h6v6h-6zM36 36h5v6h-5z"/><path d="M5 52h54"/>`,
+'Pricing Order Guides':`<rect fill="${B}" x="12" y="12" width="40" height="45" rx="3"/><path fill="${W}" d="M18 19h28v32H18z"/><rect fill="${Y}" x="23" y="7" width="18" height="10" rx="2"/><path stroke-width="3" d="M37.5 28.500c-1-2-3-2.8-5.5-2.8-3 0-5.5 1.5-5.5 4.2 0 5.8 11.5 2.8 11.5 8.8 0 2.8-2.8 4.3-6 4.3-2.8 0-5.2-1-6-3.300M32 22.500v23.5"/>`,
+'Utility Drops':`<path fill="${B}" d="M23 8c8 10 13 17 13 25a13 13 0 0 1-26 0c0-8 5-15 13-25z"/><path stroke="${W}" d="M16.5 34a6.5 6.5 0 0 0 5 6.3"/><path fill="${Y}" d="M48 20 36 41h9l-3 15 15-22h-9.500L52 20z"/>`,
+'Videos':`<rect fill="${B}" x="7" y="11" width="50" height="36" rx="4"/><path fill="${Y}" d="M26.5 20.500v17l14-8.500z"/><path d="M32 47v8M21 55h22"/>`,
+'Facebook Imagery':`<rect fill="${W}" x="8" y="8" width="42" height="40" rx="3"/><path fill="${L}" stroke="none" d="M13 19h32v24H13z"/><path d="M14 13.500h14" stroke="${B}"/><path fill="${B}" d="M18 43V32.500l9-7 9 7V43z"/><path fill="${Y}" d="M47 57.500C40 53 36.5 49.5 36.5 45.300c0-5.8 7.5-7.3 10.5-2.3 3-5 10.5-3.5 10.5 2.3 0 4.2-3.5 7.7-10.5 12.200z"/>`,
+'Legacy Fall Show':`<path fill="${Y}" d="M32 18V7h12l-3.5 3.500L44 14H32"/><path fill="${W}" d="M12 33h40v20H12z"/><path fill="${B}" d="M32 17C27 26 17 29 7 31c0 6 8 7 10 2 2 5 9 5 10 0 2 5 8 5 10 0 1 5 8 5 10 0 2 5 10 4 10-2-10-2-20-5-25-14z"/><path fill="${L}" d="M26 53V42h12v11"/><path d="M7 53h50"/>`,
+'Logos':`<path fill="${B}" d="M32 6c7 4.5 14 6.5 22 6.5V31c0 13-8.5 21.5-22 27C18.5 52.5 10 44 10 31V12.5C18 12.5 25 10.5 32 6z"/><path stroke="${W}" stroke-width="1.8" d="M32 12.5c5.5 3.2 11 5 17 5.3V31c0 10-6.3 16.5-17 21.3C21.3 47.5 15 41 15 31V17.8c6-.3 11.5-2.1 17-5.3z"/>${house(21,21.5,1.1,Y)}<path fill="${W}" stroke-width="1.8" d="M29 41.3V34h6v7.3"/>`,
+'Virtual Tours':`<path fill="${L}" d="M16 54V10h32v44"/><path fill="${Y}" d="M16 10l21 6.500V60L16 54z"/><circle fill="${N}" stroke="none" cx="31.5" cy="37" r="2.2"/><path d="M8 54h8M37 54h19"/>`,
+'Service':`<path fill="${B}" stroke-width="1.1" transform="translate(3 3) scale(2.2)" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/><path fill="${Y}" d="m47 35 8.7 5v10L47 55l-8.7-5V40z"/><circle fill="${W}" cx="47" cy="45" r="3.6"/>`,
+'Forms':`<path fill="${W}" d="M12 8h26l10 10v38H12z"/><path fill="${L}" d="M38 8v10h10z"/><path stroke="${B}" d="M19 22h12M19 30h20M19 38h12"/><path fill="${Y}" d="m52 27 6 5.5-19 21-8 2.5 2-8z"/>`,
+'Appliance Manuals':`<rect fill="${W}" x="12" y="8" width="40" height="48" rx="3"/><path fill="${B}" d="M12 20v-9a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v9z"/><g fill="${Y}" stroke="none"><circle cx="20" cy="14.2" r="2.7"/><circle cx="28" cy="14.2" r="2.7"/><circle cx="36" cy="14.2" r="2.7"/><circle cx="44" cy="14.2" r="2.7"/></g><path d="M20 27h24"/><rect fill="${L}" x="19" y="33" width="26" height="16" rx="2"/>`,
+'Park Sales Tools':`<path fill="${L}" d="M34 54V38l11.5-9L57 38v16z"/><path fill="${B}" d="M7 54V38l11.5-9L30 38v16z"/><path fill="${W}" d="M15.5 54v-9h6v9M42.5 54v-9h6v9"/><path fill="${Y}" d="M32 31c-6-7-9-10.5-9-15a9 9 0 0 1 18 0c0 4.5-3 8-9 15z"/><circle fill="${W}" cx="32" cy="16" r="3"/><path d="M4 54h56"/>`,
+'Decor Board':`<rect fill="${W}" x="7" y="10" width="50" height="44" rx="3"/><g stroke-width="1.6"><path fill="#DCC6A6" d="M13 16h11v14H13z"/><path fill="#7D91B2" d="M26.5 16h11v14h-11z"/><path fill="#7EA298" d="M40 16h11v14H40z"/><path fill="#6E423E" d="M13 34h11v14H13z"/><path fill="#93B3BE" d="M26.5 34h11v14h-11z"/><path fill="#6D764F" d="M40 34h11v14H40z"/></g>`
+};
+document.getElementById('list').innerHTML=ORDER.map(n=>`<li><a class="box" href="${URL[n]}" target="_blank" rel="noopener"><span class="pic"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="${N}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">${PIC[n]}</svg></span><b>${n}</b></a></li>`).join('');
+}
+</script>
+</body>
+</html>
