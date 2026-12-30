@@ -1,0 +1,38 @@
+/* Legacy Housing brand guide, 2026 edition, as code. Every prototype loads this file.
+   Roboto Slab for headlines, Roboto for web text, forms and buttons.
+   60% white and Off-White, 30% Legacy Blue and Navy, 10% Legacy Yellow. */
+@font-face{font-family:"Roboto Slab";src:url(../fonts/roboto-slab.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Roboto";src:url(../fonts/roboto.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --blue:#1B80C4;      /* headlines 24px and up only */
+  --navy:#14598F;      /* links, small text, behind white text */
+  --navy-d:#0F4672;
+  --yellow:#FEBF10;    /* with Charcoal text, never white */
+  --yellow-d:#EFAE00;
+  --ink:#0B1825; --char:#222222; --mid:#56616C;
+  --off:#F9F9F9; --tint:#E9F2F9; --line:#D9E2EA; --edge:#8C9AA8;
+  --slab:"Roboto Slab",Rockwell,Georgia,serif; --sans:"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--char);font:400 16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--slab);font-weight:700;line-height:1.12;margin:0;text-wrap:balance;color:var(--ink)}
+p,dl,dd,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--navy)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:2px}
+.on-dark :focus-visible{outline-color:var(--yellow)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1312px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:2px solid transparent;border-radius:4px;font:600 16px/1.1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn.y{background:var(--yellow);color:var(--char)}.btn.y:hover{background:var(--yellow-d)}
+.btn.n{background:var(--navy);color:#fff}.btn.n:hover{background:var(--navy-d)}
+.btn.o{background:#fff;border-color:var(--navy);color:var(--navy)}.btn.o:hover{background:var(--tint)}
+.btn[aria-disabled=true]{opacity:.5}
+.tl{background:none;border:0;padding:10px 0;color:var(--navy);font:600 16px/1.3 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.tl:hover{text-decoration-thickness:2px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
